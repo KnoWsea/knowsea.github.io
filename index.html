@@ -240,7 +240,7 @@
           <a
             id="memoApkBtn"
             class="btn btn-memo"
-            href="https://fastly.jsdelivr.net/gh/KnoWsea/wenzhi-memo@main/docs/releases/wenzhi-memo-v1.0.5.apk"
+            href="https://gh-proxy.org/https://github.com/KnoWsea/wenzhi-memo/releases/download/v1.0.5/wenzhi-memo-v1.0.5.apk"
           >
             Android 下载安装 APK（国内高速）
           </a>
@@ -274,7 +274,7 @@
           <a
             id="kitchenApkBtn"
             class="btn btn-kitchen"
-            href="https://fastly.jsdelivr.net/gh/KnoWsea/bingbing-kitchen@main/docs/releases/bingbing-kitchen-v1.1.1.apk"
+            href="https://gh-proxy.org/https://github.com/KnoWsea/bingbing-kitchen/releases/download/v1.1.1/bingbing-kitchen-v1.1.1.apk"
           >
             Android 下载安装 APK（国内高速）
           </a>
@@ -302,9 +302,12 @@
 
   <script>
     function pickFastApk(d) {
+      if (d.androidDownloadUrl && d.androidDownloadUrl.indexOf('jsdelivr.net') === -1) {
+        return d.androidDownloadUrl;
+      }
       var list = Array.isArray(d.androidDownloadUrls) ? d.androidDownloadUrls : [];
-      var jsd = list.find(function (u) { return u.indexOf('fastly.jsdelivr.net') !== -1; });
-      if (jsd) return jsd;
+      var ghp = list.find(function (u) { return u.indexOf('gh-proxy.org') !== -1 || u.indexOf('gh-proxy.com') !== -1; });
+      if (ghp) return ghp;
       var pages = list.find(function (u) { return u.indexOf('knowsea.github.io') !== -1; });
       if (pages) return pages;
       return d.androidDownloadUrl || '';
