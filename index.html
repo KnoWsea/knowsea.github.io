@@ -21,6 +21,9 @@
       --kitchen-primary: #D9534F;
       --kitchen-shadow: #B53B38;
       --kitchen-soft: #FFF0ED;
+      --cinema-primary: #E8922D;
+      --cinema-shadow: #C06E12;
+      --cinema-soft: #FFF6E5;
       --ios-green: #2E9E6B;
       --ios-shadow: #1F7A50;
     }
@@ -139,6 +142,11 @@
       color: #C43E3A;
       border: 1px solid #F7C6BF;
     }
+    .pill-cinema {
+      background: var(--cinema-soft);
+      color: #B4630E;
+      border: 1px solid #F5D5A5;
+    }
     .app-desc {
       margin: 6px 0 0;
       font-size: 12.5px;
@@ -172,6 +180,10 @@
     .btn-kitchen {
       background: var(--kitchen-primary);
       box-shadow: 0 4px 0 var(--kitchen-shadow);
+    }
+    .btn-cinema {
+      background: var(--cinema-primary);
+      box-shadow: 0 4px 0 var(--cinema-shadow);
     }
     .btn-ios {
       background: var(--ios-green);
@@ -217,7 +229,7 @@
     <header class="hero">
       <img class="hero-pets" src="./assets/pets-celebrate.webp" alt="搞搞和九月欢迎你" />
       <h1>饼饼 &amp; 老丢丢 · 应用下载站</h1>
-      <p>搞搞与九月值守 · 两个专属 App 统一入口，自动同步最新版</p>
+      <p>搞搞与九月值守 · 三个专属 App 统一入口，自动同步最新版</p>
     </header>
 
     <section class="grid">
@@ -288,6 +300,37 @@
           <a href="./bingbing-kitchen/releases/bingbing-kitchen-v1.3.5.apk" id="kitchenBackup">Pages 直下</a>
         </div>
       </article>
+
+      <!-- App 3: 九月影院 -->
+      <article class="app-card">
+        <div class="app-head">
+          <img class="app-icon" src="./assets/icon-cinema.png" alt="九月影院" />
+          <div class="app-meta">
+            <div class="app-title-row">
+              <h2>九月影院</h2>
+              <span id="cinemaVer" class="pill pill-cinema">v1.0.1</span>
+            </div>
+            <p class="app-desc">
+              天翼云盘直连原画 · 按根目录自动分季与日期排序 · 安卓手机与投影仪 TV 遥控器二合一
+            </p>
+          </div>
+        </div>
+
+        <div class="actions">
+          <a
+            id="cinemaApkBtn"
+            class="btn btn-cinema"
+            href="https://gh-proxy.org/https://raw.githubusercontent.com/KnoWsea/jiuyue-cinema/main/docs/releases/jiuyue-cinema-v1.0.1.apk"
+          >
+            安卓手机 / 投影仪 TV 下载 APK（国内高速）
+          </a>
+        </div>
+
+        <div class="sub-links">
+          <a href="./jiuyue-cinema/">安装引导与备用线路 →</a>
+          <a href="./jiuyue-cinema/releases/jiuyue-cinema-v1.0.1.apk" id="cinemaBackup">Pages 直下</a>
+        </div>
+      </article>
     </section>
 
     <section class="tips">
@@ -297,7 +340,7 @@
     </section>
 
     <footer class="footer">
-      knowsea.github.io · 收藏本页，随时下载或打开两个 App
+      knowsea.github.io · 收藏本页，随时下载或打开三个 App
     </footer>
   </main>
 
@@ -339,6 +382,20 @@
         var list = Array.isArray(d.androidDownloadUrls) ? d.androidDownloadUrls : [];
         var pg = list.find(function (u) { return u.indexOf('knowsea.github.io') !== -1; });
         if (pg) document.getElementById('kitchenBackup').href = pg;
+      })
+      .catch(function () {});
+
+    fetch('./jiuyue-cinema/version.json?t=' + Date.now())
+      .then(function (r) { return r.json(); })
+      .then(function (d) {
+        if (d.appVersion) {
+          document.getElementById('cinemaVer').textContent = 'v' + d.appVersion;
+        }
+        var apk = pickFastApk(d);
+        if (apk) document.getElementById('cinemaApkBtn').href = apk;
+        var list = Array.isArray(d.androidDownloadUrls) ? d.androidDownloadUrls : [];
+        var pg = list.find(function (u) { return u.indexOf('knowsea.github.io') !== -1; });
+        if (pg) document.getElementById('cinemaBackup').href = pg;
       })
       .catch(function () {});
   </script>
