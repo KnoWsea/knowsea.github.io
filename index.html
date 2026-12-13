@@ -308,10 +308,10 @@
           <div class="app-meta">
             <div class="app-title-row">
               <h2>九月影院</h2>
-              <span id="cinemaVer" class="pill pill-cinema">v1.0.2</span>
+              <span id="cinemaVer" class="pill pill-cinema">v1.1.0</span>
             </div>
             <p class="app-desc">
-              天翼云盘直连原画 · 按根目录自动分季与日期排序 · 安卓手机与投影仪 TV 遥控器二合一
+              天翼云盘直连原画 · 长按2倍速与滑屏快进 · 手机与投影仪 TV 独立双版
             </p>
           </div>
         </div>
@@ -319,16 +319,24 @@
         <div class="actions">
           <a
             id="cinemaApkBtn"
-            class="btn btn-cinema"
-            href="https://gh-proxy.org/https://raw.githubusercontent.com/KnoWsea/jiuyue-cinema/main/docs/releases/jiuyue-cinema-v1.0.2.apk"
+            class="btn btn-kitchen"
+            href="https://gh-proxy.org/https://raw.githubusercontent.com/KnoWsea/jiuyue-cinema/main/docs/releases/jiuyue-cinema-v1.1.0.apk"
           >
-            安卓手机 / 投影仪 TV 下载 APK（国内高速）
+            安卓手机版 · 下载 APK（国内高速）
+          </a>
+          <a
+            id="cinemaTvApkBtn"
+            class="btn btn-cinema"
+            href="https://gh-proxy.org/https://raw.githubusercontent.com/KnoWsea/jiuyue-cinema/main/docs/releases/jiuyue-cinema-tv-v1.1.0.apk"
+          >
+            投影仪 / 电视 TV 版 · 下载 APK（横屏专用）
           </a>
         </div>
 
         <div class="sub-links">
           <a href="./jiuyue-cinema/">安装引导与备用线路 →</a>
-          <a href="./jiuyue-cinema/releases/jiuyue-cinema-v1.0.2.apk" id="cinemaBackup">Pages 直下</a>
+          <a href="./jiuyue-cinema/releases/jiuyue-cinema-v1.1.0.apk" id="cinemaBackup">手机直下</a>
+          <a href="./jiuyue-cinema/releases/jiuyue-cinema-tv-v1.1.0.apk" id="cinemaTvBackup">TV直下</a>
         </div>
       </article>
     </section>
@@ -396,6 +404,17 @@
         var list = Array.isArray(d.androidDownloadUrls) ? d.androidDownloadUrls : [];
         var pg = list.find(function (u) { return u.indexOf('knowsea.github.io') !== -1; });
         if (pg) document.getElementById('cinemaBackup').href = pg;
+      })
+      .catch(function () {});
+
+    fetch('./jiuyue-cinema/tv-version.json?t=' + Date.now())
+      .then(function (r) { return r.json(); })
+      .then(function (d) {
+        var apk = pickFastApk(d);
+        if (apk) document.getElementById('cinemaTvApkBtn').href = apk;
+        var list = Array.isArray(d.androidDownloadUrls) ? d.androidDownloadUrls : [];
+        var pg = list.find(function (u) { return u.indexOf('knowsea.github.io') !== -1; });
+        if (pg) document.getElementById('cinemaTvBackup').href = pg;
       })
       .catch(function () {});
   </script>
