@@ -189,6 +189,10 @@
       background: var(--ios-green);
       box-shadow: 0 4px 0 var(--ios-shadow);
     }
+    .btn-win {
+      background: #2D6CDF;
+      box-shadow: 0 4px 0 #1E50B0;
+    }
     .sub-links {
       display: flex;
       align-items: center;
@@ -308,10 +312,10 @@
           <div class="app-meta">
             <div class="app-title-row">
               <h2>四宝影院</h2>
-              <span id="cinemaVer" class="pill pill-cinema">v1.2.0</span>
+              <span id="cinemaVer" class="pill pill-cinema">v1.3.8</span>
             </div>
             <p class="app-desc">
-              天翼云盘直连原画 · 长按2倍速与滑屏快进 · 手机与投影仪 TV 独立双版
+              天翼云盘直连原画 · 长按2倍速与滑屏快进 · 手机 / 投影仪 TV / Windows 桌面三端同步
             </p>
           </div>
         </div>
@@ -320,23 +324,31 @@
           <a
             id="cinemaApkBtn"
             class="btn btn-kitchen"
-            href="https://gh-proxy.org/https://raw.githubusercontent.com/KnoWsea/jiuyue-cinema/main/docs/releases/jiuyue-cinema-v1.2.0.apk"
+            href="https://gh-proxy.org/https://raw.githubusercontent.com/KnoWsea/jiuyue-cinema/main/docs/releases/jiuyue-cinema-v1.2.6.apk"
           >
             安卓手机版 · 下载 APK（国内高速）
           </a>
           <a
             id="cinemaTvApkBtn"
             class="btn btn-cinema"
-            href="https://gh-proxy.org/https://raw.githubusercontent.com/KnoWsea/jiuyue-cinema/main/docs/releases/jiuyue-cinema-tv-v1.2.0.apk"
+            href="https://gh-proxy.org/https://raw.githubusercontent.com/KnoWsea/jiuyue-cinema/main/docs/releases/jiuyue-cinema-tv-v1.2.6.apk"
           >
             投影仪 / 电视 TV 版 · 下载 APK（横屏专用）
+          </a>
+          <a
+            id="cinemaWinBtn"
+            class="btn btn-win"
+            href="https://gh-proxy.org/https://raw.githubusercontent.com/KnoWsea/jiuyue-cinema/main/docs/releases/jiuyue-cinema-win-v1.3.8.exe"
+          >
+            Windows 电脑版 · 下载 EXE（单文件便携版）
           </a>
         </div>
 
         <div class="sub-links">
-          <a href="./jiuyue-cinema/">安装引导与备用线路 →</a>
-          <a href="./jiuyue-cinema/releases/jiuyue-cinema-v1.2.0.apk" id="cinemaBackup">手机直下</a>
-          <a href="./jiuyue-cinema/releases/jiuyue-cinema-tv-v1.2.0.apk" id="cinemaTvBackup">TV直下</a>
+          <a href="./jiuyue-cinema/">下载页 →</a>
+          <a href="./jiuyue-cinema/releases/jiuyue-cinema-v1.2.6.apk" id="cinemaBackup">手机直下</a>
+          <a href="./jiuyue-cinema/releases/jiuyue-cinema-tv-v1.2.6.apk" id="cinemaTvBackup">TV直下</a>
+          <a href="./jiuyue-cinema/releases/jiuyue-cinema-win-v1.3.8.exe" id="cinemaWinBackup">Win直下</a>
         </div>
       </article>
     </section>
@@ -345,6 +357,7 @@
       <div><strong>Android / 鸿蒙 4 及以下：</strong>点击对应 App 的彩色按钮直接下载安装 APK；装好后均支持在内置「检查更新」里<strong>免重装秒级热更新</strong>。</div>
       <div style="margin-top:4px;"><strong>华为鸿蒙 5 / 6（纯血鸿蒙）：</strong>无需下载 APK，用 <strong>华为浏览器</strong> 点击绿色按钮打开 → 点底部菜单（∷）→「添加至桌面」，即可全屏使用并永久自动同步最新版。</div>
       <div style="margin-top:4px;"><strong>iPhone / iPad：</strong>用 <strong>Safari</strong> 点击绿色按钮打开 → 点底部「分享」→「添加到主屏幕」，即可全屏使用并显示搞搞与九月专属桌面图标。</div>
+      <div style="margin-top:4px;"><strong>Windows 10 / 11 电脑：</strong>点击蓝色按钮下载四宝影院单文件 <strong>EXE</strong>（仅 3.5 MB），直接双击运行，与手机/投影仪共用账号同步观看进度。</div>
     </section>
 
     <footer class="footer">
@@ -404,6 +417,12 @@
         var list = Array.isArray(d.androidDownloadUrls) ? d.androidDownloadUrls : [];
         var pg = list.find(function (u) { return u.indexOf('knowsea.github.io') !== -1; });
         if (pg) document.getElementById('cinemaBackup').href = pg;
+        if (d.windowsDownloadUrl) {
+          document.getElementById('cinemaWinBtn').href = d.windowsDownloadUrl;
+        }
+        var wlist = Array.isArray(d.windowsDownloadUrls) ? d.windowsDownloadUrls : [];
+        var wpg = wlist.find(function (u) { return u.indexOf('knowsea.github.io') !== -1; });
+        if (wpg) document.getElementById('cinemaWinBackup').href = wpg;
       })
       .catch(function () {});
 
