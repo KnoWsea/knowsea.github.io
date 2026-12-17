@@ -24,6 +24,9 @@
       --cinema-primary: #E8922D;
       --cinema-shadow: #C06E12;
       --cinema-soft: #FFF6E5;
+      --study-primary: #1E4D3B;
+      --study-shadow: #133327;
+      --study-soft: #E8F3EE;
       --ios-green: #2E9E6B;
       --ios-shadow: #1F7A50;
     }
@@ -147,6 +150,11 @@
       color: #B4630E;
       border: 1px solid #F5D5A5;
     }
+    .pill-study {
+      background: var(--study-soft);
+      color: #1E4D3B;
+      border: 1px solid #B7D8C9;
+    }
     .app-desc {
       margin: 6px 0 0;
       font-size: 12.5px;
@@ -184,6 +192,10 @@
     .btn-cinema {
       background: var(--cinema-primary);
       box-shadow: 0 4px 0 var(--cinema-shadow);
+    }
+    .btn-study {
+      background: var(--study-primary);
+      box-shadow: 0 4px 0 var(--study-shadow);
     }
     .btn-ios {
       background: var(--ios-green);
@@ -233,7 +245,7 @@
     <header class="hero">
       <img class="hero-pets" src="./assets/pets-celebrate.webp" alt="搞搞和九月欢迎你" />
       <h1>饼饼 &amp; 老丢丢 · 应用下载站</h1>
-      <p>搞搞与九月值守 · 三个专属 App 统一入口，自动同步最新版</p>
+      <p>搞搞与九月值守 · 四个专属 App 统一入口，自动同步最新版</p>
     </header>
 
     <section class="grid">
@@ -351,6 +363,40 @@
           <a href="./jiuyue-cinema/releases/jiuyue-cinema-win-v1.7.0.exe" id="cinemaWinBackup">Win直下</a>
         </div>
       </article>
+
+      <!-- App 4: 静谧书房自习室 -->
+      <article class="app-card">
+        <div class="app-head">
+          <img class="app-icon" src="./assets/icon-study.png?v=1" alt="静谧书房自习室" />
+          <div class="app-meta">
+            <div class="app-title-row">
+              <h2>静谧书房自习室</h2>
+              <span id="studyVer" class="pill pill-study">v1.0.0</span>
+            </div>
+            <p class="app-desc">
+              客户端学习订座/验券/购卡/打印/储物柜 + 服务端多维营收/涂鸦门禁灯控录人脸/代客下单/补差 · 双端一键切换验收，支持免重装热更新
+            </p>
+          </div>
+        </div>
+
+        <div class="actions">
+          <a
+            id="studyApkBtn"
+            class="btn btn-study"
+            href="https://gh-proxy.org/https://raw.githubusercontent.com/KnoWsea/knowsea.github.io/main/study-room/releases/study-room-v1.0.0.apk"
+          >
+            Android 下载安装 APK（国内高速）
+          </a>
+          <a class="btn btn-ios" href="./study-room/app/">
+            鸿蒙 5/6 · iPhone / iPad · 网页直接打开
+          </a>
+        </div>
+
+        <div class="sub-links">
+          <a href="./study-room/">安装引导与测试账号 →</a>
+          <a href="./study-room/releases/study-room-v1.0.0.apk" id="studyBackup">Pages 直下</a>
+        </div>
+      </article>
     </section>
 
     <section class="tips">
@@ -361,7 +407,7 @@
     </section>
 
     <footer class="footer">
-      knowsea.github.io · 收藏本页，随时下载或打开三个 App
+      knowsea.github.io · 收藏本页，随时下载或打开四个 App
     </footer>
   </main>
 
@@ -434,6 +480,20 @@
         var list = Array.isArray(d.androidDownloadUrls) ? d.androidDownloadUrls : [];
         var pg = list.find(function (u) { return u.indexOf('knowsea.github.io') !== -1; });
         if (pg) document.getElementById('cinemaTvBackup').href = pg;
+      })
+      .catch(function () {});
+
+    fetch('./study-room/version.json?t=' + Date.now())
+      .then(function (r) { return r.json(); })
+      .then(function (d) {
+        if (d.appVersion) {
+          document.getElementById('studyVer').textContent = 'v' + d.appVersion;
+        }
+        var apk = pickFastApk(d);
+        if (apk) document.getElementById('studyApkBtn').href = apk;
+        var list = Array.isArray(d.androidDownloadUrls) ? d.androidDownloadUrls : [];
+        var pg = list.find(function (u) { return u.indexOf('knowsea.github.io') !== -1; });
+        if (pg) document.getElementById('studyBackup').href = pg;
       })
       .catch(function () {});
   </script>

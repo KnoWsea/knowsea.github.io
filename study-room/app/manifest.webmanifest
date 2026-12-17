@@ -1,0 +1,16 @@
+{
+  "name": "静谧书房自习室 · 双端验收版",
+  "short_name": "静谧书房",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#F7F5F0",
+  "theme_color": "#1E4D3B",
+  "icons": [
+    {
+      "src": "./icon-study.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

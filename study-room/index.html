@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#F7F5F0" />
+  <title>静谧书房自习室 · 双端验收下载与安装引导</title>
+  <link rel="icon" type="image/png" href="../assets/icon-study.png" />
+  <link rel="apple-touch-icon" href="../assets/icon-study.png" />
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+      color: #1F2937;
+      background: #F7F5F0;
+      padding: 20px 16px 40px;
+      display: flex;
+      justify-content: center;
+    }
+    .wrap {
+      width: 100%;
+      max-width: 640px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .back {
+      color: #1E4D3B;
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 700;
+    }
+    .card {
+      background: #FFFFFF;
+      border: 1.5px solid #E5DFD5;
+      border-radius: 24px;
+      padding: 22px 18px;
+      box-shadow: 0 8px 24px rgba(30, 77, 59, 0.08);
+    }
+    .head {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 16px;
+    }
+    .icon {
+      width: 68px;
+      height: 68px;
+      border-radius: 18px;
+      border: 1.5px solid #E5DFD5;
+      flex-shrink: 0;
+    }
+    h1 {
+      margin: 0 0 4px;
+      font-size: 20px;
+      font-weight: 800;
+      color: #1E4D3B;
+    }
+    .ver {
+      display: inline-block;
+      background: #E8F3EE;
+      color: #1E4D3B;
+      border: 1px solid #B7D8C9;
+      border-radius: 999px;
+      padding: 2px 10px;
+      font-size: 11.5px;
+      font-weight: 800;
+    }
+    p.desc {
+      margin: 6px 0 0;
+      font-size: 13px;
+      line-height: 1.6;
+      color: #5C6B64;
+    }
+    .btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      color: #fff;
+      font-weight: 800;
+      font-size: 14.5px;
+      padding: 13px 16px;
+      border-radius: 14px;
+      margin-top: 10px;
+    }
+    .btn-primary {
+      background: #1E4D3B;
+      box-shadow: 0 4px 0 #133327;
+    }
+    .btn-admin {
+      background: #2563EB;
+      box-shadow: 0 4px 0 #1D4ED8;
+    }
+    .btn-web {
+      background: #2E9E6B;
+      box-shadow: 0 4px 0 #1F7A50;
+    }
+    .mirrors {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+    }
+    .mirrors a {
+      font-size: 12px;
+      font-weight: 700;
+      color: #1E4D3B;
+      background: #F1F6F3;
+      border: 1px solid #D4E4DC;
+      padding: 6px 10px;
+      border-radius: 10px;
+      text-decoration: none;
+    }
+    .box {
+      background: #F9F7F2;
+      border: 1px solid #E8E2D7;
+      border-radius: 14px;
+      padding: 14px;
+      font-size: 13px;
+      line-height: 1.75;
+      color: #374151;
+    }
+    .tag {
+      display: inline-block;
+      background: #E8F3EE;
+      color: #1E4D3B;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 1px 6px;
+      border-radius: 6px;
+    }
+    h2 {
+      margin: 0 0 10px;
+      font-size: 15px;
+      font-weight: 800;
+      color: #1F2937;
+    }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <a class="back" href="../">← 返回专属应用下载站主页</a>
+
+    <section class="card">
+      <div class="head">
+        <img class="icon" src="../assets/icon-study.png" alt="静谧书房自习室" />
+        <div>
+          <h1>静谧书房自习室 <span id="verPill" class="ver">v1.0.0</span></h1>
+          <p class="desc">双端微信小程序功能手机验收版 · 顶栏一键切换「客户端（顾客） ↔ 服务端（店长）」，内置本地互通引擎与免重装秒级热更新</p>
+        </div>
+      </div>
+
+      <a id="apkPrimary" class="btn btn-primary" href="https://gh-proxy.org/https://raw.githubusercontent.com/KnoWsea/knowsea.github.io/main/study-room/releases/study-room-v1.0.0.apk">
+        Android 下载安装 APK（国内高速）
+      </a>
+      <a class="btn btn-web" href="./app/">
+        鸿蒙 5/6 · iPhone / iPad · 网页直接验收（客户端起始）
+      </a>
+      <a class="btn btn-admin" href="./app/?mode=admin">
+        直接打开服务端 · 店长运营驾驶舱
+      </a>
+
+      <div class="mirrors" id="mirrorList">
+        <a href="./releases/study-room-v1.0.0.apk">GitHub Pages 直下</a>
+        <a href="https://gh-proxy.com/https://raw.githubusercontent.com/KnoWsea/knowsea.github.io/main/study-room/releases/study-room-v1.0.0.apk">备用镜像 1</a>
+        <a href="https://hk.gh-proxy.com/https://raw.githubusercontent.com/KnoWsea/knowsea.github.io/main/study-room/releases/study-room-v1.0.0.apk">香港镜像 2</a>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>验收测试账号与功能速查</h2>
+      <div class="box">
+        <div><strong>客户端演示账号：</strong>手机号 <span class="tag">13800138000</span>（林知远，含余额/在座单/卡包/储物柜）</div>
+        <div><strong>服务端店长超管：</strong><span class="tag">admin</span> / <span class="tag">Admin123!</span>（全部营收/退款/涂鸦/赠柜权限）</div>
+        <div><strong>服务端值班员：</strong><span class="tag">staff</span> / <span class="tag">Staff123!</span>（RBAC 受限角色，可验证权限隔离）</div>
+        <div><strong>团购核销测试券码：</strong><span class="tag">MT-2H-001</span> <span class="tag">MT-DAY-001</span> <span class="tag">DY-WEEK-001</span> <span class="tag">DY-LOCKER-001</span></div>
+        <div><strong>双端实时互通验证：</strong>在客户端订座/购卡/验券/打印/租柜后，点顶部切换至服务端即可实时看到营收增长与座位变化；服务端代客下单/补差/赠柜切回客户端同样即时生效。</div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    fetch('./version.json?t=' + Date.now())
+      .then(function (r) { return r.json(); })
+      .then(function (d) {
+        if (d.appVersion) document.getElementById('verPill').textContent = 'v' + d.appVersion;
+        if (d.androidDownloadUrl) document.getElementById('apkPrimary').href = d.androidDownloadUrl;
+      })
+      .catch(function () {});
+  </script>
+</body>
+</html>

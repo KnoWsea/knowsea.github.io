@@ -1,0 +1,664 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" id="metaThemeColor" content="#1E4D3B" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>静谧书房自习室 · 双端验收版</title>
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="icon" type="image/png" href="./icon-study.png" />
+  <link rel="apple-touch-icon" href="./icon-study.png" />
+  <style>
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: #1E4D3B;
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", "Microsoft YaHei", sans-serif;
+    }
+    body.mode-admin { background: #0F172A; }
+
+    .shell {
+      display: flex;
+      flex-direction: column;
+      width: 100%;
+      height: 100%;
+      height: 100dvh;
+    }
+
+    .topbar {
+      flex-shrink: 0;
+      padding-top: calc(env(safe-area-inset-top, 0px) + 6px);
+      padding-bottom: 8px;
+      padding-left: 12px;
+      padding-right: 12px;
+      background: linear-gradient(135deg, #1E4D3B 0%, #15392B 100%);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.16);
+      z-index: 20;
+      transition: background 0.25s ease;
+    }
+    body.mode-admin .topbar {
+      background: linear-gradient(135deg, #0F172A 0%, #1E293B 100%);
+    }
+
+    .switcher {
+      display: flex;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 999px;
+      padding: 3px;
+      gap: 2px;
+      flex-shrink: 0;
+    }
+    .switch-btn {
+      border: 0;
+      background: transparent;
+      color: rgba(255, 255, 255, 0.8);
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.18s ease;
+      white-space: nowrap;
+    }
+    .switch-btn.active {
+      background: #FFFFFF;
+      color: #1E4D3B;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+    }
+    body.mode-admin .switch-btn.active {
+      color: #0F172A;
+    }
+
+    .tools {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .tool-btn {
+      position: relative;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      background: rgba(255, 255, 255, 0.12);
+      color: #fff;
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 6px 9px;
+      border-radius: 10px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .tool-btn:active { opacity: 0.78; transform: scale(0.97); }
+    .dot {
+      position: absolute;
+      top: -3px;
+      right: -3px;
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: #EF4444;
+      border: 1.5px solid #fff;
+      display: none;
+    }
+    .dot.show { display: block; }
+
+    .stage {
+      position: relative;
+      flex: 1;
+      width: 100%;
+      overflow: hidden;
+      background: #F7F5F0;
+    }
+    body.mode-admin .stage { background: #F1F5F9; }
+
+    .app-frame {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+      background: transparent;
+      display: none;
+    }
+    .app-frame.active { display: block; }
+
+    /* Modal */
+    .modal-mask {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.56);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 100;
+    }
+    .modal-mask.open { display: flex; }
+    .modal {
+      width: 100%;
+      max-width: 390px;
+      max-height: 82vh;
+      overflow-y: auto;
+      background: #FFFFFF;
+      border-radius: 20px;
+      padding: 20px;
+      color: #1F2937;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
+    }
+    .modal h3 {
+      margin: 0 0 8px;
+      font-size: 17px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .ver-badge {
+      font-size: 11px;
+      font-weight: 700;
+      background: #E8F3EE;
+      color: #1E4D3B;
+      padding: 3px 8px;
+      border-radius: 999px;
+    }
+    .modal p {
+      margin: 0 0 10px;
+      font-size: 13px;
+      line-height: 1.6;
+      color: #4B5563;
+    }
+    .info-box {
+      background: #F8FAFC;
+      border: 1px solid #E2E8F0;
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 12px;
+      font-size: 12.5px;
+      line-height: 1.65;
+    }
+    .info-box strong { color: #0F172A; }
+    .code-tag {
+      display: inline-block;
+      background: #EEF2FF;
+      color: #1D4ED8;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 1px 6px;
+      border-radius: 6px;
+    }
+    .modal-actions {
+      display: flex;
+      gap: 10px;
+      margin-top: 14px;
+    }
+    .m-btn {
+      flex: 1;
+      border: 0;
+      border-radius: 12px;
+      padding: 11px 12px;
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .m-btn-primary {
+      background: #1E4D3B;
+      color: #fff;
+    }
+    .m-btn-secondary {
+      background: #F1F5F9;
+      color: #334155;
+    }
+    .m-btn-danger {
+      background: #FEE2E2;
+      color: #B91C1C;
+    }
+    .progress-wrap {
+      margin: 12px 0;
+      display: none;
+    }
+    .progress-wrap.show { display: block; }
+    .progress-bar {
+      width: 100%;
+      height: 8px;
+      background: #E2E8F0;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #1E4D3B, #2563EB);
+      transition: width 0.15s ease;
+    }
+    .progress-text {
+      margin-top: 6px;
+      font-size: 12px;
+      color: #475569;
+      text-align: center;
+      font-variant-numeric: tabular-nums;
+    }
+    .input-row {
+      display: flex;
+      gap: 8px;
+      margin-top: 8px;
+    }
+    .api-input {
+      flex: 1;
+      border: 1px solid #CBD5E1;
+      border-radius: 10px;
+      padding: 8px 10px;
+      font-size: 12.5px;
+      outline: none;
+    }
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 36px;
+      transform: translateX(-50%) translateY(20px);
+      background: rgba(15, 23, 42, 0.92);
+      color: #fff;
+      padding: 10px 16px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.2s ease;
+      z-index: 200;
+      white-space: nowrap;
+      max-width: 90vw;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <header class="topbar">
+      <div class="switcher" role="tablist">
+        <button id="btnUser" class="switch-btn active" type="button">客户端 · 顾客</button>
+        <button id="btnAdmin" class="switch-btn" type="button">服务端 · 店长</button>
+      </div>
+      <div class="tools">
+        <button id="btnUpdate" class="tool-btn" type="button">
+          更新<span id="updateDot" class="dot"></span>
+        </button>
+        <button id="btnGuide" class="tool-btn" type="button">验收速查</button>
+      </div>
+    </header>
+
+    <main class="stage">
+      <iframe id="frameUser" class="app-frame active" src="./user/index.html" title="自习室客户端"></iframe>
+      <iframe id="frameAdmin" class="app-frame" src="" title="自习室服务端"></iframe>
+    </main>
+  </div>
+
+  <!-- 验收速查与设置弹窗 -->
+  <div id="guideModal" class="modal-mask">
+    <div class="modal">
+      <h3>
+        <span>双端验收速查</span>
+        <span id="guideVerBadge" class="ver-badge">v1.0.0</span>
+      </h3>
+      <p>当前为手机验收版，<strong>客户端与服务端共享同一份本地数据库</strong>：在客户端订座、购卡、验券、打印、租柜后，切到服务端立刻实时看到营收增长与状态变化；反之亦然。</p>
+      <div class="info-box">
+        <div><strong>客户端演示账号：</strong>手机号 <span class="code-tag">13800138000</span>（林知远，含余额/在座单/卡包/储物柜）</div>
+        <div><strong>服务端店长超管：</strong><span class="code-tag">admin</span> / <span class="code-tag">Admin123!</span></div>
+        <div><strong>服务端值班员：</strong><span class="code-tag">staff</span> / <span class="code-tag">Staff123!</span>（RBAC受限）</div>
+        <div><strong>团购测试券码：</strong><span class="code-tag">MT-2H-001</span> <span class="code-tag">MT-DAY-001</span> <span class="code-tag">DY-WEEK-001</span> <span class="code-tag">DY-LOCKER-001</span></div>
+        <div><strong>异常退费测试：</strong>打印选含 <span class="code-tag">FAIL_</span> 文件名自动退费</div>
+      </div>
+      <div class="info-box">
+        <div><strong>可选：连接真实后端服务器</strong>（留空则使用手机离线互通演示引擎）</div>
+        <div class="input-row">
+          <input id="customApiInput" class="api-input" placeholder="如 http://192.168.1.10:3000" />
+          <button id="btnSaveApi" class="m-btn m-btn-secondary" style="flex:0 0 auto;padding:8px 12px;" type="button">保存</button>
+        </div>
+      </div>
+      <div class="modal-actions">
+        <button id="btnResetDemo" class="m-btn m-btn-danger" type="button">重置演示数据</button>
+        <button id="btnCloseGuide" class="m-btn m-btn-primary" type="button">继续验收</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 检查更新 / OTA 热更新弹窗 -->
+  <div id="updateModal" class="modal-mask">
+    <div class="modal">
+      <h3>
+        <span id="updateTitle">检查更新</span>
+        <span id="updateVerTag" class="ver-badge">当前 v1.0.0</span>
+      </h3>
+      <p id="updateDesc">正在连接更新服务器检测最新版本…</p>
+      <div id="updateNotesBox" class="info-box" style="display:none;"></div>
+      <div id="progressWrap" class="progress-wrap">
+        <div class="progress-bar"><div id="progressFill" class="progress-fill"></div></div>
+        <div id="progressText" class="progress-text">准备下载…</div>
+      </div>
+      <div class="modal-actions">
+        <button id="btnCloseUpdate" class="m-btn m-btn-secondary" type="button">关闭</button>
+        <button id="btnDoUpdate" class="m-btn m-btn-primary" type="button" style="display:none;">立即秒级热更新</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script>
+    (function () {
+      var CURRENT_VERSION = '1.0.0';
+      var VERSION_MANIFEST_URLS = [
+        'https://knowsea.github.io/study-room/version.json',
+        'https://gh-proxy.org/https://raw.githubusercontent.com/KnoWsea/knowsea.github.io/main/study-room/version.json',
+        'https://gh-proxy.com/https://raw.githubusercontent.com/KnoWsea/knowsea.github.io/main/study-room/version.json'
+      ];
+      var DB_KEY = 'STUDY_ROOM_DEMO_DB_V1';
+
+      var btnUser = document.getElementById('btnUser');
+      var btnAdmin = document.getElementById('btnAdmin');
+      var frameUser = document.getElementById('frameUser');
+      var frameAdmin = document.getElementById('frameAdmin');
+      var metaTheme = document.getElementById('metaThemeColor');
+      var updateDot = document.getElementById('updateDot');
+      var guideVerBadge = document.getElementById('guideVerBadge');
+      var updateVerTag = document.getElementById('updateVerTag');
+
+      guideVerBadge.textContent = 'v' + CURRENT_VERSION;
+      updateVerTag.textContent = '当前 v' + CURRENT_VERSION;
+
+      var activeMode = 'user';
+      var adminLoaded = false;
+      var lastSeenDbHash = { user: '', admin: '' };
+      var latestManifest = null;
+
+      function getDbSnapshot() {
+        try { return localStorage.getItem(DB_KEY) || ''; } catch (e) { return ''; }
+      }
+
+      function showToast(msg) {
+        var el = document.getElementById('toast');
+        el.textContent = msg;
+        el.classList.add('show');
+        clearTimeout(el._t);
+        el._t = setTimeout(function () { el.classList.remove('show'); }, 2200);
+      }
+
+      function setNativeStatusBar(mode) {
+        var cap = window.Capacitor;
+        var color = mode === 'admin' ? '#0F172A' : '#1E4D3B';
+        metaTheme.setAttribute('content', color);
+        if (cap && cap.Plugins && cap.Plugins.StatusBar) {
+          try {
+            cap.Plugins.StatusBar.setBackgroundColor({ color: color });
+            cap.Plugins.StatusBar.setStyle({ style: 'DARK' });
+          } catch (e) {}
+        }
+      }
+
+      function switchMode(mode) {
+        if (mode === activeMode) return;
+        // 保存切出端此刻看到的快照
+        lastSeenDbHash[activeMode] = getDbSnapshot();
+        activeMode = mode;
+
+        if (mode === 'admin') {
+          document.body.classList.add('mode-admin');
+          btnAdmin.classList.add('active');
+          btnUser.classList.remove('active');
+          frameUser.classList.remove('active');
+          frameAdmin.classList.add('active');
+          if (!adminLoaded) {
+            adminLoaded = true;
+            frameAdmin.src = './admin/index.html';
+            lastSeenDbHash.admin = getDbSnapshot();
+          } else {
+            // 若在客户端发生了写入，刷新服务端当前页以确保营收/座位/流水实时同步
+            var cur = getDbSnapshot();
+            if (cur !== lastSeenDbHash.admin) {
+              try { frameAdmin.contentWindow.location.reload(); } catch (e) {}
+              lastSeenDbHash.admin = cur;
+            }
+          }
+        } else {
+          document.body.classList.remove('mode-admin');
+          btnUser.classList.add('active');
+          btnAdmin.classList.remove('active');
+          frameAdmin.classList.remove('active');
+          frameUser.classList.add('active');
+          var curU = getDbSnapshot();
+          if (curU !== lastSeenDbHash.user) {
+            try { frameUser.contentWindow.location.reload(); } catch (e) {}
+            lastSeenDbHash.user = curU;
+          }
+        }
+        setNativeStatusBar(mode);
+      }
+
+      btnUser.addEventListener('click', function () { switchMode('user'); });
+      btnAdmin.addEventListener('click', function () { switchMode('admin'); });
+
+      // 允许从 URL 参数 ?mode=admin 直接进入服务端
+      try {
+        var usp = new URLSearchParams(window.location.search);
+        if (usp.get('mode') === 'admin') {
+          switchMode('admin');
+        }
+      } catch (e) {}
+
+      // 验收速查弹窗
+      var guideModal = document.getElementById('guideModal');
+      var customApiInput = document.getElementById('customApiInput');
+      document.getElementById('btnGuide').addEventListener('click', function () {
+        try { customApiInput.value = localStorage.getItem('sr_custom_api_base') || ''; } catch (e) {}
+        guideModal.classList.add('open');
+      });
+      document.getElementById('btnCloseGuide').addEventListener('click', function () {
+        guideModal.classList.remove('open');
+      });
+      guideModal.addEventListener('click', function (e) {
+        if (e.target === guideModal) guideModal.classList.remove('open');
+      });
+
+      document.getElementById('btnSaveApi').addEventListener('click', function () {
+        var val = (customApiInput.value || '').trim().replace(/\/+$/, '');
+        try {
+          if (val) {
+            localStorage.setItem('sr_custom_api_base', val);
+            showToast('已切换为真实后端：' + val);
+          } else {
+            localStorage.removeItem('sr_custom_api_base');
+            showToast('已切回手机离线互通演示引擎');
+          }
+        } catch (e) {}
+        guideModal.classList.remove('open');
+        try { frameUser.contentWindow.location.reload(); } catch (e) {}
+        if (adminLoaded) {
+          try { frameAdmin.contentWindow.location.reload(); } catch (e) {}
+        }
+      });
+
+      document.getElementById('btnResetDemo').addEventListener('click', function () {
+        if (!window.confirm('确认重置所有演示数据（恢复初始30天营收、座位、套餐、储物柜与测试券码）？')) return;
+        try {
+          localStorage.removeItem(DB_KEY);
+          localStorage.removeItem('sr_client_token');
+          localStorage.removeItem('sr_client_user');
+          localStorage.removeItem('sr_admin_token');
+          localStorage.removeItem('sr_admin_staff');
+        } catch (e) {}
+        guideModal.classList.remove('open');
+        showToast('演示数据已重置，正在刷新双端…');
+        try { frameUser.contentWindow.location.reload(); } catch (e) {}
+        if (adminLoaded) {
+          try { frameAdmin.contentWindow.location.reload(); } catch (e) {}
+        }
+      });
+
+      // 版本号对比
+      function compareVer(a, b) {
+        var pa = String(a || '0').replace(/^v/i, '').split('.').map(Number);
+        var pb = String(b || '0').replace(/^v/i, '').split('.').map(Number);
+        var len = Math.max(pa.length, pb.length);
+        for (var i = 0; i < len; i++) {
+          var na = pa[i] || 0;
+          var nb = pb[i] || 0;
+          if (na > nb) return 1;
+          if (na < nb) return -1;
+        }
+        return 0;
+      }
+
+      function fetchManifest() {
+        var idx = 0;
+        function next() {
+          if (idx >= VERSION_MANIFEST_URLS.length) {
+            return Promise.reject(new Error('无法连接更新服务，请稍后重试'));
+          }
+          var url = VERSION_MANIFEST_URLS[idx++] + '?t=' + Date.now();
+          return fetch(url, { cache: 'no-store' })
+            .then(function (r) {
+              if (!r.ok) throw new Error('HTTP ' + r.status);
+              return r.json();
+            })
+            .catch(function () { return next(); });
+        }
+        return next();
+      }
+
+      var updateModal = document.getElementById('updateModal');
+      var updateTitle = document.getElementById('updateTitle');
+      var updateDesc = document.getElementById('updateDesc');
+      var updateNotesBox = document.getElementById('updateNotesBox');
+      var progressWrap = document.getElementById('progressWrap');
+      var progressFill = document.getElementById('progressFill');
+      var progressText = document.getElementById('progressText');
+      var btnDoUpdate = document.getElementById('btnDoUpdate');
+
+      function hasNativeOta() {
+        return !!(window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.ApkUpdater);
+      }
+
+      function checkUpdate(silent) {
+        if (!silent) {
+          updateTitle.textContent = '检查更新';
+          updateDesc.textContent = '正在检测最新版本…';
+          updateNotesBox.style.display = 'none';
+          progressWrap.classList.remove('show');
+          btnDoUpdate.style.display = 'none';
+          updateModal.classList.add('open');
+        }
+        fetchManifest()
+          .then(function (d) {
+            latestManifest = d;
+            var remoteVer = d.bundleVersion || d.appVersion || CURRENT_VERSION;
+            var needUpdate = compareVer(remoteVer, CURRENT_VERSION) > 0;
+            if (needUpdate) {
+              updateDot.classList.add('show');
+            } else {
+              updateDot.classList.remove('show');
+            }
+            if (silent) return;
+
+            if (!needUpdate) {
+              updateTitle.textContent = '已是最新版本';
+              updateDesc.textContent = '当前 v' + CURRENT_VERSION + ' 与线上最新版本一致，无需更新。';
+              if (d.releaseTitle) {
+                updateNotesBox.style.display = 'block';
+                updateNotesBox.innerHTML = '<strong>当前版本说明：</strong>' + d.releaseTitle;
+              }
+              return;
+            }
+
+            updateTitle.textContent = '发现新版本 v' + remoteVer;
+            updateDesc.textContent = d.releaseTitle || '包含最新功能优化与修复，支持免重装秒级热更新。';
+            if (Array.isArray(d.releaseNotes) && d.releaseNotes.length) {
+              updateNotesBox.style.display = 'block';
+              updateNotesBox.innerHTML = d.releaseNotes.map(function (n) { return '• ' + n; }).join('<br/>');
+            }
+            btnDoUpdate.textContent = hasNativeOta() ? '立即免重装热更新' : '刷新获取最新版';
+            btnDoUpdate.style.display = 'block';
+            btnDoUpdate.disabled = false;
+          })
+          .catch(function (err) {
+            if (!silent) {
+              updateTitle.textContent = '检查更新失败';
+              updateDesc.textContent = err.message || '网络异常，请稍后再试。';
+            }
+          });
+      }
+
+      document.getElementById('btnUpdate').addEventListener('click', function () {
+        checkUpdate(false);
+      });
+      document.getElementById('btnCloseUpdate').addEventListener('click', function () {
+        updateModal.classList.remove('open');
+      });
+
+      btnDoUpdate.addEventListener('click', function () {
+        if (!latestManifest) return;
+        if (!hasNativeOta()) {
+          window.location.reload();
+          return;
+        }
+        var plugin = window.Capacitor.Plugins.ApkUpdater;
+        var remoteVer = latestManifest.bundleVersion || latestManifest.appVersion;
+        var urls = Array.isArray(latestManifest.bundleUrls) && latestManifest.bundleUrls.length
+          ? latestManifest.bundleUrls
+          : [latestManifest.bundleUrl];
+
+        btnDoUpdate.disabled = true;
+        btnDoUpdate.textContent = '正在热更新…';
+        progressWrap.classList.add('show');
+        progressFill.style.width = '8%';
+        progressText.textContent = '正在测速选择最快国内镜像…';
+
+        var listener = null;
+        try {
+          listener = plugin.addListener('downloadProgress', function (ev) {
+            var pct = ev && typeof ev.progress === 'number' && ev.progress >= 0 ? ev.progress : 50;
+            progressFill.style.width = pct + '%';
+            var kb = ev && ev.speedBytesPerSec ? Math.round(ev.speedBytesPerSec / 1024) + ' KB/s' : '';
+            progressText.textContent = '正在下载更新包 ' + pct + '% ' + kb;
+          });
+        } catch (e) {}
+
+        plugin.downloadAndApplyWebBundle({
+          urls: urls,
+          bundleVersion: remoteVer
+        }).then(function () {
+          progressFill.style.width = '100%';
+          progressText.textContent = '热更新成功，正在重载最新版本…';
+        }).catch(function (err) {
+          btnDoUpdate.disabled = false;
+          btnDoUpdate.textContent = '重试热更新';
+          progressText.textContent = '更新失败：' + (err && err.message ? err.message : String(err));
+        }).finally(function () {
+          if (listener && typeof listener.remove === 'function') {
+            try { listener.remove(); } catch (e) {}
+          }
+        });
+      });
+
+      // 启动 3 秒后静默检查一次热更新
+      setTimeout(function () { checkUpdate(true); }, 3000);
+      setNativeStatusBar('user');
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,33 @@
+{
+  "appVersion": "1.0.0",
+  "versionCode": 100,
+  "bundleVersion": "1.0.0",
+  "bundleUrl": "ota/bundle-v1.0.0.zip",
+  "bundleUrls": [
+    "https://gh-proxy.org/https://raw.githubusercontent.com/KnoWsea/knowsea.github.io/main/study-room/ota/bundle-v1.0.0.zip",
+    "https://gh-proxy.com/https://raw.githubusercontent.com/KnoWsea/knowsea.github.io/main/study-room/ota/bundle-v1.0.0.zip",
+    "https://hk.gh-proxy.com/https://raw.githubusercontent.com/KnoWsea/knowsea.github.io/main/study-room/ota/bundle-v1.0.0.zip",
+    "https://edgeone.gh-proxy.com/https://raw.githubusercontent.com/KnoWsea/knowsea.github.io/main/study-room/ota/bundle-v1.0.0.zip",
+    "https://knowsea.github.io/study-room/ota/bundle-v1.0.0.zip",
+    "https://ghfast.top/https://raw.githubusercontent.com/KnoWsea/knowsea.github.io/main/study-room/ota/bundle-v1.0.0.zip"
+  ],
+  "updatedAt": "2026-12-17T19:22:37+08:00",
+  "releaseTitle": "静谧书房自习室双端验收首版（客户端订座/购卡/验券/打印/储物柜 + 服务端多维营收/涂鸦智控/录人脸/代客下单/订单补差）",
+  "releaseNotes": [
+    "内置双端一键切换（客户端 · 顾客 / 服务端 · 店长），共享本地持久化演示引擎，数据实时互通",
+    "客户端完整覆盖：学习订座可视化选座、团购验券、购买套餐与卡包、自助打印机与智能储物柜、订座记录、联系店长",
+    "服务端完整覆盖：多维营收看板（今天/昨天/近7天/近30天/自定义）、实时座位详情管控、历史客户档案、涂鸦门禁/灯控/录人脸、储物柜与打印记录、订单补差与代客下单",
+    "支持免重装秒级 OTA 热更新，并同步保留微信小程序原生构建产物与真实后端服务"
+  ],
+  "forceUpdate": false,
+  "androidDownloadUrl": "https://gh-proxy.org/https://raw.githubusercontent.com/KnoWsea/knowsea.github.io/main/study-room/releases/study-room-v1.0.0.apk",
+  "androidDownloadUrls": [
+    "https://gh-proxy.org/https://raw.githubusercontent.com/KnoWsea/knowsea.github.io/main/study-room/releases/study-room-v1.0.0.apk",
+    "https://gh-proxy.com/https://raw.githubusercontent.com/KnoWsea/knowsea.github.io/main/study-room/releases/study-room-v1.0.0.apk",
+    "https://hk.gh-proxy.com/https://raw.githubusercontent.com/KnoWsea/knowsea.github.io/main/study-room/releases/study-room-v1.0.0.apk",
+    "https://edgeone.gh-proxy.com/https://raw.githubusercontent.com/KnoWsea/knowsea.github.io/main/study-room/releases/study-room-v1.0.0.apk",
+    "https://knowsea.github.io/study-room/releases/study-room-v1.0.0.apk",
+    "https://ghfast.top/https://raw.githubusercontent.com/KnoWsea/knowsea.github.io/main/study-room/releases/study-room-v1.0.0.apk"
+  ],
+  "iosDownloadUrl": "https://knowsea.github.io/study-room/app/"
+}
