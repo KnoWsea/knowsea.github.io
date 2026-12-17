@@ -1,18 +1,18 @@
 {
-  "appVersion": "1.0.0",
-  "versionCode": 100,
-  "bundleVersion": "1.0.0",
-  "bundleUrl": "ota/bundle-v1.0.0.zip",
+  "appVersion": "1.0.1",
+  "versionCode": 101,
+  "bundleVersion": "1.0.1",
+  "bundleUrl": "ota/bundle-v1.0.1.zip",
   "bundleUrls": [
-    "https://gh-proxy.org/https://raw.githubusercontent.com/KnoWsea/knowsea.github.io/main/study-room/ota/bundle-v1.0.0.zip",
-    "https://gh-proxy.com/https://raw.githubusercontent.com/KnoWsea/knowsea.github.io/main/study-room/ota/bundle-v1.0.0.zip",
-    "https://hk.gh-proxy.com/https://raw.githubusercontent.com/KnoWsea/knowsea.github.io/main/study-room/ota/bundle-v1.0.0.zip",
-    "https://edgeone.gh-proxy.com/https://raw.githubusercontent.com/KnoWsea/knowsea.github.io/main/study-room/ota/bundle-v1.0.0.zip",
-    "https://knowsea.github.io/study-room/ota/bundle-v1.0.0.zip",
-    "https://ghfast.top/https://raw.githubusercontent.com/KnoWsea/knowsea.github.io/main/study-room/ota/bundle-v1.0.0.zip"
+    "https://gh-proxy.org/https://raw.githubusercontent.com/KnoWsea/knowsea.github.io/main/study-room/ota/bundle-v1.0.1.zip",
+    "https://gh-proxy.com/https://raw.githubusercontent.com/KnoWsea/knowsea.github.io/main/study-room/ota/bundle-v1.0.1.zip",
+    "https://hk.gh-proxy.com/https://raw.githubusercontent.com/KnoWsea/knowsea.github.io/main/study-room/ota/bundle-v1.0.1.zip",
+    "https://edgeone.gh-proxy.com/https://raw.githubusercontent.com/KnoWsea/knowsea.github.io/main/study-room/ota/bundle-v1.0.1.zip",
+    "https://knowsea.github.io/study-room/ota/bundle-v1.0.1.zip",
+    "https://ghfast.top/https://raw.githubusercontent.com/KnoWsea/knowsea.github.io/main/study-room/ota/bundle-v1.0.1.zip"
   ],
-  "updatedAt": "2026-12-17T19:22:37+08:00",
-  "releaseTitle": "静谧书房自习室双端验收首版（客户端订座/购卡/验券/打印/储物柜 + 服务端多维营收/涂鸦智控/录人脸/代客下单/订单补差）",
+  "updatedAt": "2026-12-17T20:35:26+08:00",
+  "releaseTitle": "客户端与服务端统一升级 2.5D 立体深度全景选座与实时控灯平面图",
   "releaseNotes": [
     "内置双端一键切换（客户端 · 顾客 / 服务端 · 店长），共享本地持久化演示引擎，数据实时互通",
     "客户端完整覆盖：学习订座可视化选座、团购验券、购买套餐与卡包、自助打印机与智能储物柜、订座记录、联系店长",
