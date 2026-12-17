@@ -1,18 +1,18 @@
 {
-  "appVersion": "1.0.1",
-  "versionCode": 101,
-  "bundleVersion": "1.0.1",
-  "bundleUrl": "ota/bundle-v1.0.1.zip",
+  "appVersion": "1.0.2",
+  "versionCode": 102,
+  "bundleVersion": "1.0.2",
+  "bundleUrl": "ota/bundle-v1.0.2.zip",
   "bundleUrls": [
-    "https://gh-proxy.org/https://raw.githubusercontent.com/KnoWsea/knowsea.github.io/main/study-room/ota/bundle-v1.0.1.zip",
-    "https://gh-proxy.com/https://raw.githubusercontent.com/KnoWsea/knowsea.github.io/main/study-room/ota/bundle-v1.0.1.zip",
-    "https://hk.gh-proxy.com/https://raw.githubusercontent.com/KnoWsea/knowsea.github.io/main/study-room/ota/bundle-v1.0.1.zip",
-    "https://edgeone.gh-proxy.com/https://raw.githubusercontent.com/KnoWsea/knowsea.github.io/main/study-room/ota/bundle-v1.0.1.zip",
-    "https://knowsea.github.io/study-room/ota/bundle-v1.0.1.zip",
-    "https://ghfast.top/https://raw.githubusercontent.com/KnoWsea/knowsea.github.io/main/study-room/ota/bundle-v1.0.1.zip"
+    "https://gh-proxy.org/https://raw.githubusercontent.com/KnoWsea/knowsea.github.io/main/study-room/ota/bundle-v1.0.2.zip",
+    "https://gh-proxy.com/https://raw.githubusercontent.com/KnoWsea/knowsea.github.io/main/study-room/ota/bundle-v1.0.2.zip",
+    "https://hk.gh-proxy.com/https://raw.githubusercontent.com/KnoWsea/knowsea.github.io/main/study-room/ota/bundle-v1.0.2.zip",
+    "https://edgeone.gh-proxy.com/https://raw.githubusercontent.com/KnoWsea/knowsea.github.io/main/study-room/ota/bundle-v1.0.2.zip",
+    "https://knowsea.github.io/study-room/ota/bundle-v1.0.2.zip",
+    "https://ghfast.top/https://raw.githubusercontent.com/KnoWsea/knowsea.github.io/main/study-room/ota/bundle-v1.0.2.zip"
   ],
-  "updatedAt": "2026-12-17T20:35:26+08:00",
-  "releaseTitle": "客户端与服务端统一升级 2.5D 立体深度全景选座与实时控灯平面图",
+  "updatedAt": "2026-12-17T20:55:11+08:00",
+  "releaseTitle": "客户端首页重塑为极简聚焦布局：学习订座/团购验券双主入口一眼直达",
   "releaseNotes": [
     "内置双端一键切换（客户端 · 顾客 / 服务端 · 店长），共享本地持久化演示引擎，数据实时互通",
     "客户端完整覆盖：学习订座可视化选座、团购验券、购买套餐与卡包、自助打印机与智能储物柜、订座记录、联系店长",
